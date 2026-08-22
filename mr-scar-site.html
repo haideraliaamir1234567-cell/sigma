@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR. SCAR — Gym Coaching, Bike Vlogs, Content & Edits</title>
+<meta name="description" content="Mr. Scar — gym coaching, bike riding vlogs, content creation and video editing. Follow the mask.">
+
+<!--
+  ============================================================
+  MR. SCAR — MASTER SITE FILE
+  ============================================================
+  HOW TO EDIT THIS SITE (read me first):
+  1. All colors live in the :root{} block under "COLOR SYSTEM" below.
+     Change --red / --red-glow / --black to re-theme everything at once.
+  2. Your social handles are set ONCE in the "SOCIAL LINKS — EDIT HERE"
+     block near the top of <body> and reused in the header + footer.
+  3. Each section is wrapped in an HTML comment banner like:
+     <!-- ============ SECTION: SERVICES ============ -->
+     so you can Ctrl+F "SECTION:" to jump around fast.
+  4. Prices, bios, testimonials, and FAQ text are plain text — just
+     type over them. Nothing else needs to change for text edits.
+  5. To add a new service or FAQ item, copy an existing .service-card
+     or .faq-item block and paste it right below its twin.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     COLOR SYSTEM — edit these to re-theme the whole site
+     ============================================================ */
+  :root{
+    --black:      #060202;
+    --black-2:    #0f0505;
+    --black-3:    #180707;
+    --red:        #C8021B;
+    --red-glow:   #FF1E3C;
+    --red-deep:   #4A0008;
+    --stitch:     #8a1420;
+    --white:      #EDE6E4;
+    --gray:       #9c8c8c;
+    --font-scream: 'Nosifer', cursive;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body:  'Barlow Condensed', sans-serif;
+    --font-mono:  'Space Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:var(--font-body);
+    font-size:1.15rem;
+    overflow-x:hidden;
+    line-height:1.5;
+  }
+  ::selection{background:var(--red); color:var(--white);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+
+  /* accessibility: visible focus + skip link */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:2px solid var(--red-glow); outline-offset:3px;
+  }
+  .skip-link{
+    position:absolute; left:-9999px; top:0; background:var(--red); color:var(--white);
+    padding:12px 20px; z-index:10000; font-family:var(--font-mono);
+  }
+  .skip-link:focus{left:16px; top:16px;}
+
+  #noise{
+    position:fixed; inset:0; pointer-events:none; z-index:9997; opacity:.045; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette{
+    position:fixed; inset:0; pointer-events:none; z-index:9996;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%);
+  }
+
+  /* ============================================================
+     HEADER / NAV
+     ============================================================ */
+  header{
+    position:fixed; top:0; left:0; width:100%; z-index:500;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 5%;
+    background:linear-gradient(to bottom, rgba(6,2,2,.95), transparent);
+    backdrop-filter:blur(2px);
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand svg{width:44px; height:44px;}
+  .brand span{font-family:var(--font-scream); font-size:1rem; letter-spacing:1px; color:var(--red-glow); text-shadow:0 0 12px rgba(255,30,60,.6);}
+  nav ul{display:flex; gap:32px;}
+  nav a{font-family:var(--font-mono); font-size:.72rem; letter-spacing:2px; text-transform:uppercase; position:relative;}
+  nav a::after{content:''; position:absolute; left:0; bottom:-5px; width:0; height:2px; background:var(--red-glow); transition:width .3s;}
+  nav a:hover::after, nav a:focus-visible::after{width:100%;}
+  .nav-toggle{display:none; background:none; border:1px solid var(--red); color:var(--white); padding:8px 14px; font-family:var(--font-mono); font-size:.7rem; letter-spacing:2px;}
+  @media (max-width:900px){ nav ul{display:none;} .nav-toggle{display:block;} }
+
+  /* ============================================================
+     HERO — 3D neon scar-smile backdrop
+     ============================================================ */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:140px 5% 60px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(200,2,27,.35), transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(74,0,8,.4), transparent 50%),
+      var(--black);
+  }
+  #canvas-wrap{position:absolute; inset:0; z-index:1;}
+  #canvas3d{width:100%; height:100%; display:block;}
+
+  .hero-content{position:relative; z-index:3;}
+  .hero-mask{width:min(260px, 40vw); margin:0 auto 18px; filter:drop-shadow(0 0 40px rgba(255,30,60,.55));
+    animation:maskFloat 5s ease-in-out infinite;}
+  @keyframes maskFloat{0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-14px) rotate(1.5deg);}}
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gray); border:1px solid var(--stitch); padding:6px 18px; display:inline-block; margin-bottom:20px;
+    opacity:0; animation:fadeUp .8s ease .1s forwards;
+  }
+  .hero h1{
+    font-family:var(--font-scream); font-size:clamp(2.6rem, 10vw, 6rem); line-height:1;
+    color:var(--red-glow); text-shadow:0 0 30px rgba(255,30,60,.55), 0 0 70px rgba(200,2,27,.35);
+    opacity:0; animation:fadeUp .9s ease .25s forwards;
+  }
+  .hero .sub{
+    font-family:var(--font-display); font-size:clamp(1.1rem,2.4vw,1.6rem); letter-spacing:2px;
+    color:var(--white); margin-top:10px; text-transform:uppercase;
+    opacity:0; animation:fadeUp .9s ease .35s forwards;
+  }
+  .hero p{
+    max-width:560px; margin:22px auto 36px; color:#c9bcbc; font-size:1.15rem;
+    opacity:0; animation:fadeUp .9s ease .5s forwards;
+  }
+  .hero-cta{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; opacity:0; animation:fadeUp .9s ease .65s forwards;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);}}
+
+  .btn{
+    font-family:var(--font-mono); font-size:.82rem; letter-spacing:2px; text-transform:uppercase;
+    padding:15px 30px; border:2px solid var(--red); transition:transform .3s, background .3s;
+  }
+  .btn-solid{background:var(--red); color:var(--white); font-weight:700;}
+  .btn-solid:hover{background:var(--red-glow); border-color:var(--red-glow); transform:translateY(-3px);}
+  .btn-outline{color:var(--white);}
+  .btn-outline:hover{background:var(--white); color:var(--black); transform:translateY(-3px);}
+
+  .scroll-hint{
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:3;
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:3px; text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--gray);
+  }
+  .scroll-hint .line{width:1px; height:38px; background:linear-gradient(var(--red-glow), transparent); animation:scrollLine 1.8s ease infinite;}
+  @keyframes scrollLine{0%{transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  /* ============================================================
+     MARQUEE
+     ============================================================ */
+  .marquee{background:var(--red); color:var(--black); overflow:hidden; white-space:nowrap; padding:14px 0; position:relative; z-index:5; border-top:3px solid var(--black); border-bottom:3px solid var(--black);}
+  .marquee-track{display:inline-block; animation:marquee 22s linear infinite;}
+  .marquee span{font-family:var(--font-display); font-size:1.3rem; margin:0 24px; letter-spacing:1px; text-transform:uppercase;}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ============================================================
+     GENERIC SECTION STYLES
+     ============================================================ */
+  .section{padding:100px 5%; position:relative;}
+  .section-alt{background:var(--black-2);}
+  .section-head{max-width:760px; margin:0 auto 56px; text-align:center;}
+  .section-head .tag{font-family:var(--font-mono); font-size:.72rem; letter-spacing:4px; text-transform:uppercase; color:var(--red-glow);}
+  .section-head h2{font-family:var(--font-display); font-size:clamp(2rem,5vw,3.4rem); letter-spacing:1px; text-transform:uppercase; margin-top:12px;}
+  .section-head p{margin-top:16px; color:var(--gray); font-size:1.1rem;}
+  .reveal{opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about-wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; max-width:1200px; margin:0 auto; align-items:center;}
+  .about-visual{aspect-ratio:1; padding:3px; background:conic-gradient(from 180deg, var(--red), var(--red-deep), var(--stitch), var(--red));}
+  .about-visual-inner{background:var(--black); width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .about-visual-inner svg{width:70%; animation:spin 24s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .about-text h2{font-family:var(--font-display); font-size:clamp(1.9rem,4vw,2.6rem); text-transform:uppercase; margin-bottom:20px;}
+  .about-text p{color:#c9bcbc; margin-bottom:14px;}
+  .stat-row{display:flex; gap:34px; margin-top:30px; flex-wrap:wrap;}
+  .stat b{font-family:var(--font-display); font-size:2.1rem; color:var(--red-glow); display:block;}
+  .stat span{font-family:var(--font-mono); font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray);}
+  @media (max-width:860px){ .about-wrap{grid-template-columns:1fr;} }
+
+  /* ============================================================
+     SERVICES OVERVIEW GRID
+     ============================================================ */
+  .services-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; max-width:1300px; margin:0 auto;}
+  .service-card{
+    background:var(--black-2); border:1px solid var(--stitch); padding:34px 28px;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .service-card:hover{transform:translateY(-8px); box-shadow:0 25px 50px -20px rgba(200,2,27,.4); border-color:var(--red);}
+  .service-card .icon{width:52px; height:52px; margin-bottom:18px;}
+  .service-card h3{font-family:var(--font-display); font-size:1.4rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;}
+  .service-card p{color:var(--gray); font-size:1rem; margin-bottom:16px;}
+  .service-card a{font-family:var(--font-mono); font-size:.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--red-glow); border-bottom:1px solid var(--red-glow); padding-bottom:2px;}
+
+  /* ============================================================
+     SERVICE DETAIL BLOCKS (gym / bike / vlog / content / edit)
+     ============================================================ */
+  .service-detail{display:grid; grid-template-columns:1fr 1fr; gap:56px; max-width:1200px; margin:0 auto 130px; align-items:center;}
+  .service-detail:last-of-type{margin-bottom:0;}
+  .service-detail.reverse{direction:rtl;}
+  .service-detail.reverse > *{direction:ltr;}
+  .service-media{
+    aspect-ratio:4/3; background:linear-gradient(160deg, var(--black-3), var(--red-deep));
+    border:1px solid var(--stitch); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .service-media svg{width:45%; opacity:.9;}
+  .service-media::after{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,30,60,.25), transparent 60%);
+  }
+  .service-copy .tag{font-family:var(--font-mono); font-size:.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--red-glow);}
+  .service-copy h3{font-family:var(--font-display); font-size:clamp(1.7rem,3.6vw,2.4rem); text-transform:uppercase; margin:12px 0 16px;}
+  .service-copy p{color:#c9bcbc; margin-bottom:14px;}
+  .service-list{margin-top:18px;}
+  .service-list li{padding-left:22px; position:relative; margin-bottom:10px; color:var(--white);}
+  .service-list li::before{content:'✕'; position:absolute; left:0; color:var(--red-glow); font-family:var(--font-mono);}
+  @media (max-width:860px){
+    .service-detail, .service-detail.reverse{grid-template-columns:1fr; direction:ltr;}
+  }
+
+  /* ============================================================
+     PORTFOLIO / GALLERY
+     ============================================================ */
+  .gallery-filters{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:44px;}
+  .filter-btn{background:transparent; border:1px solid var(--stitch); color:var(--gray); padding:9px 20px; font-family:var(--font-mono); font-size:.72rem; letter-spacing:2px; text-transform:uppercase; transition:.3s;}
+  .filter-btn:hover{border-color:var(--red-glow); color:var(--red-glow);}
+  .filter-btn.active{background:var(--red); border-color:var(--red); color:var(--white); font-weight:700;}
+  .gallery-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; max-width:1300px; margin:0 auto;}
+  .gallery-card{perspective:900px;}
+  .gallery-inner{background:var(--black-2); border:1px solid var(--stitch); overflow:hidden; transition:transform .12s ease-out;}
+  .gallery-thumb{aspect-ratio:16/10; position:relative; display:flex; align-items:center; justify-content:center;}
+  .gallery-thumb::before{content:attr(data-tag); position:absolute; top:14px; left:14px; font-family:var(--font-mono); font-size:.62rem; letter-spacing:2px; text-transform:uppercase; background:rgba(6,2,2,.7); padding:4px 10px; z-index:2;}
+  .gallery-thumb svg{width:40%;}
+  .gallery-body{padding:18px 20px 22px;}
+  .gallery-body h4{font-family:var(--font-display); font-size:1.1rem; letter-spacing:.5px; text-transform:uppercase;}
+  .gallery-body p{color:var(--gray); font-size:.9rem; margin-top:6px;}
+  .g1{background:radial-gradient(circle at 30% 30%, rgba(200,2,27,.4), transparent 60%);}
+  .g2{background:radial-gradient(circle at 70% 40%, rgba(74,0,8,.5), transparent 60%);}
+  .g3{background:radial-gradient(circle at 40% 70%, rgba(255,30,60,.3), transparent 60%);}
+  .g4{background:radial-gradient(circle at 60% 30%, rgba(138,20,32,.5), transparent 60%);}
+
+  /* ============================================================
+     STATS COUNTER STRIP
+     ============================================================ */
+  .stats-strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:30px; max-width:1100px; margin:0 auto; text-align:center;}
+  .stat-box b{font-family:var(--font-scream); font-size:clamp(2rem,4vw,3rem); color:var(--red-glow); display:block; text-shadow:0 0 20px rgba(255,30,60,.4);}
+  .stat-box span{font-family:var(--font-mono); font-size:.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray); display:block; margin-top:8px;}
+
+  /* ============================================================
+     TESTIMONIALS
+     ============================================================ */
+  .testi-wrap{max-width:900px; margin:0 auto; position:relative;}
+  .testi-slide{display:none; text-align:center; padding:0 20px;}
+  .testi-slide.active{display:block; animation:fadeUp .6s ease;}
+  .testi-slide p{font-family:var(--font-display); font-size:clamp(1.3rem,3vw,1.9rem); line-height:1.3; text-transform:uppercase;}
+  .testi-slide cite{display:block; margin-top:20px; font-family:var(--font-mono); font-size:.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--red-glow); font-style:normal;}
+  .testi-dots{display:flex; gap:10px; justify-content:center; margin-top:34px;}
+  .testi-dots button{width:10px; height:10px; border-radius:50%; border:1px solid var(--red); background:transparent; padding:0;}
+  .testi-dots button.active{background:var(--red);}
+
+  /* ============================================================
+     MERCH
+     ============================================================ */
+  .merch-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:24px; max-width:1200px; margin:0 auto;}
+  .merch-card{background:var(--black-2); border:1px solid var(--stitch); text-align:center; padding:0 0 24px; transition:transform .3s;}
+  .merch-card:hover{transform:translateY(-6px);}
+  .merch-thumb{aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, rgba(200,2,27,.3), var(--black-3) 70%); margin-bottom:18px;}
+  .merch-thumb svg{width:55%;}
+  .merch-card h4{font-family:var(--font-display); font-size:1.15rem; text-transform:uppercase; letter-spacing:.5px;}
+  .merch-card .price{font-family:var(--font-mono); color:var(--red-glow); margin-top:6px; display:block;}
+
+  /* ============================================================
+     SOCIAL FEED STRIP
+     ============================================================ */
+  .social-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; max-width:1200px; margin:0 auto;}
+  .social-card{
+    background:var(--black-2); border:1px solid var(--stitch); padding:30px 26px; text-align:center;
+    transition:transform .3s, border-color .3s;
+  }
+  .social-card:hover{transform:translateY(-6px); border-color:var(--red-glow);}
+  .social-card svg{width:38px; height:38px; margin:0 auto 14px;}
+  .social-card h4{font-family:var(--font-display); font-size:1.2rem; letter-spacing:.5px;}
+  .social-card p{font-family:var(--font-mono); font-size:.8rem; color:var(--red-glow); margin-top:6px;}
+  .social-card span{display:block; color:var(--gray); font-size:.85rem; margin-top:10px;}
+
+  /* ============================================================
+     FAQ ACCORDION
+     ============================================================ */
+  .faq-wrap{max-width:820px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--stitch);}
+  .faq-q{
+    width:100%; background:none; border:none; color:var(--white); text-align:left;
+    padding:22px 0; font-family:var(--font-display); font-size:1.2rem; letter-spacing:.5px; text-transform:uppercase;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .faq-q .plus{font-family:var(--font-mono); color:var(--red-glow); font-size:1.3rem; transition:transform .3s; flex:0 0 auto;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{color:var(--gray); padding-bottom:22px; max-width:640px;}
+
+  /* ============================================================
+     BOOKING / CONTACT
+     ============================================================ */
+  .contact-wrap{max-width:800px; margin:0 auto; background:var(--black-2); border:1px solid var(--stitch); padding:56px 50px; position:relative; overflow:hidden;}
+  .contact-wrap::before{content:''; position:absolute; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle, rgba(200,2,27,.3), transparent 70%); top:-140px; right:-140px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; position:relative; z-index:1;}
+  .form-row.full{grid-template-columns:1fr;}
+  label{font-family:var(--font-mono); font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray); display:block; margin-bottom:8px;}
+  input, textarea, select{
+    width:100%; background:#0d0505; border:1px solid var(--stitch); border-radius:2px;
+    padding:14px 16px; color:var(--white); font-family:var(--font-body); font-size:1rem; margin-bottom:20px;
+  }
+  input:focus, textarea:focus, select:focus{outline:none; border-color:var(--red-glow);}
+  textarea{resize:vertical; min-height:110px;}
+  .contact-wrap .btn-solid{width:100%; text-align:center; position:relative; z-index:1;}
+  @media (max-width:640px){ .form-row{grid-template-columns:1fr;} .contact-wrap{padding:40px 24px;} }
+
+  /* ============================================================
+     NEWSLETTER
+     ============================================================ */
+  .newsletter{max-width:700px; margin:0 auto; text-align:center;}
+  .newsletter-form{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; justify-content:center;}
+  .newsletter-form input{flex:1; min-width:220px; margin-bottom:0;}
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer{padding:60px 5% 34px; border-top:1px solid var(--stitch); text-align:center; background:var(--black-2);}
+  footer .brand{justify-content:center; margin-bottom:20px;}
+  .foot-links{display:flex; gap:24px; justify-content:center; margin:24px 0; flex-wrap:wrap;}
+  .foot-links a{font-family:var(--font-mono); font-size:.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray);}
+  .foot-links a:hover{color:var(--red-glow);}
+  footer .fine{font-family:var(--font-mono); font-size:.68rem; color:#5c4f4f; margin-top:18px;}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="noise"></div>
+<div class="vignette"></div>
+
+<!--
+  ============================================================
+  SOCIAL LINKS — EDIT HERE (used in header + footer + social section)
+  Handles below are placeholders — swap the URLs for your real profiles.
+  ============================================================
+-->
+<script>
+  window.SCAR_SOCIALS = {
+    instagram: { url: "https://instagram.com/mr.scar", handle: "@mr.scar" },
+    youtube:   { url: "https://youtube.com/@MrScarOfficial", handle: "@MrScarOfficial" },
+    tiktok:    { url: "https://tiktok.com/@mr.scar", handle: "@mr.scar" },
+    snapchat:  { url: "https://snapchat.com/add/mr.scar", handle: "mr.scar" }
+  };
+</script>
+
+<!-- ============ HEADER / NAV ============ -->
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <radialGradient id="faceGrad" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#3a0a0a"/>
+          <stop offset="100%" stop-color="#0a0202"/>
+        </radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="46" fill="url(#faceGrad)" stroke="#C8021B" stroke-width="2"/>
+      <path d="M28 40 L42 46 M42 40 L28 46" stroke="#FF1E3C" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M58 40 L72 46 M72 40 L58 46" stroke="#FF1E3C" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M30 68 Q50 84 70 68" fill="none" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/>
+      <path d="M33 66 L35 71 M40 70 L42 75 M48 72 L48 77 M56 72 L56 77 M64 70 L66 75 M69 66 L71 71" stroke="#8a1420" stroke-width="1.4"/>
+    </svg>
+    <span>MR. SCAR</span>
+  </div>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#about">Origin</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#merch">Merch</a></li>
+      <li><a href="#contact">Book Me</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" aria-label="Open menu">Menu</button>
+</header>
+
+<main id="main">
+
+<!-- ============ SECTION: HERO ============ -->
+<section class="hero">
+  <div id="canvas-wrap"><canvas id="canvas3d" aria-hidden="true"></canvas></div>
+  <div class="hero-content">
+    <svg class="hero-mask" viewBox="0 0 200 200" role="img" aria-label="Mr. Scar smiling mask logo, red and black, with a scar across the eyes and a stitched smile">
+      <defs>
+        <radialGradient id="heroFace" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#4a0f0f"/>
+          <stop offset="100%" stop-color="#0a0202"/>
+        </radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#heroFace)" stroke="#C8021B" stroke-width="3"/>
+      <path d="M55 78 Q70 68 85 78" fill="none" stroke="#FF1E3C" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M115 78 Q130 68 145 78" fill="none" stroke="#FF1E3C" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M45 78 L155 78" stroke="#8a1420" stroke-width="2" stroke-dasharray="4 5"/>
+      <path d="M60 132 Q100 165 140 132" fill="none" stroke="#FF1E3C" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M64 128 L66 136 M75 136 L77 144 M88 142 L88 150 M100 145 L100 153 M112 142 L112 150 M125 136 L127 144 M136 128 L138 136" stroke="#8a1420" stroke-width="2"/>
+    </svg>
+    <span class="eyebrow">Content • Coaching • Chaos</span>
+    <h1>MR. SCAR</h1>
+    <p class="sub">The Face Behind the Grind</p>
+    <p>Gym coaching, bike vlogs, and content built with the same obsession I train with. If it's not intense, it's not going out.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn btn-solid">See What I Offer</a>
+      <a href="#social" class="btn btn-outline">Follow the Mask</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>MR. SCAR</span><span>★</span><span>GYM COACHING</span><span>★</span>
+    <span>BIKE VLOGS</span><span>★</span><span>CONTENT CREATION</span><span>★</span>
+    <span>VIDEO EDITING</span><span>★</span><span>MR. SCAR</span><span>★</span>
+    <span>GYM COACHING</span><span>★</span><span>BIKE VLOGS</span><span>★</span>
+    <span>CONTENT CREATION</span><span>★</span><span>VIDEO EDITING</span><span>★</span>
+  </div>
+</div>
+
+<!-- ============ SECTION: ABOUT / ORIGIN ============ -->
+<section class="section" id="about">
+  <div class="about-wrap">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">
+        <svg viewBox="0 0 200 200" fill="none">
+          <polygon points="100,10 190,60 190,140 100,190 10,140 10,60" stroke="#C8021B" stroke-width="2"/>
+          <polygon points="100,50 150,75 150,125 100,150 50,125 50,75" stroke="#FF1E3C" stroke-width="2"/>
+          <polygon points="100,80 120,90 120,110 100,120 80,110 80,90" stroke="#8a1420" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="tag" style="font-family:var(--font-mono); color:var(--red-glow); font-size:.72rem; letter-spacing:4px; text-transform:uppercase;">Origin</span>
+      <h2>The Mask Has a Story</h2>
+      <p>Mr. Scar started as a training log — reps, routes, and rough-cut clips nobody was supposed to see. The mask stayed because the message mattered more than the face behind it: show up, put in the work, and let the results talk.</p>
+      <p>Now it's gym coaching for people who want structure, bike vlogs from routes most people skip, and edits sharp enough to make a 15-second clip feel like a movie trailer.</p>
+      <div class="stat-row">
+        <div class="stat"><b>500+</b><span>Coaching Sessions</span></div>
+        <div class="stat"><b>1,200+</b><span>KM Vlogged</span></div>
+        <div class="stat"><b>300+</b><span>Edits Delivered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: SERVICES OVERVIEW ============ -->
+<section class="section section-alt" id="services">
+  <div class="section-head reveal">
+    <span class="tag">What I Offer</span>
+    <h2>Five Ways to Work With the Mask</h2>
+    <p>Pick a lane, or stack them. Everything below is built the same way I build everything — with intent.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <svg class="icon" viewBox="0 0 60 60"><path d="M15 45 L15 15 M45 45 L45 15 M10 20 H20 M10 40 H20 M40 20 H50 M40 40 H50 M15 30 H45" stroke="#FF1E3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <h3>Gym Coaching</h3>
+      <p>1-on-1 and small group programming — strength, conditioning, and form correction, no fluff.</p>
+      <a href="#svc-gym">Learn more →</a>
+    </div>
+    <div class="service-card reveal">
+      <svg class="icon" viewBox="0 0 60 60"><circle cx="14" cy="44" r="9" stroke="#FF1E3C" stroke-width="3" fill="none"/><circle cx="46" cy="44" r="9" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M14 44 L26 20 H38 M26 20 L34 44 M34 44 H46" stroke="#FF1E3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <h3>Bike Riding</h3>
+      <p>Long-haul rides, route breakdowns, and gear vlogs from the road most riders never take.</p>
+      <a href="#svc-bike">Learn more →</a>
+    </div>
+    <div class="service-card reveal">
+      <svg class="icon" viewBox="0 0 60 60"><rect x="10" y="14" width="40" height="26" rx="2" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M22 48 H38 M30 40 V48" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="27" r="6" stroke="#FF1E3C" stroke-width="3" fill="none"/></svg>
+      <h3>Vlogging</h3>
+      <p>Day-in-the-life and behind-the-mask series — raw, unscripted, built for people who skip the highlight reel.</p>
+      <a href="#svc-vlog">Learn more →</a>
+    </div>
+    <div class="service-card reveal">
+      <svg class="icon" viewBox="0 0 60 60"><path d="M12 12 L48 12 L48 48 L12 48 Z" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M20 30 L28 22 M20 30 L28 38 M40 30 L32 22 M40 30 L32 38" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>Content Creation</h3>
+      <p>Brand collabs, reels, and campaign content shot and directed with a distinct dark-edge visual style.</p>
+      <a href="#svc-content">Learn more →</a>
+    </div>
+    <div class="service-card reveal">
+      <svg class="icon" viewBox="0 0 60 60"><path d="M10 20 L50 20 M10 40 L50 40 M18 20 L18 40 M30 20 L30 40 M42 20 L42 40" stroke="#FF1E3C" stroke-width="3"/></svg>
+      <h3>Video Editing</h3>
+      <p>Fast-cut, sound-designed edits for reels, YouTube, and long-form — I edit like the story is on the line.</p>
+      <a href="#svc-edit">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: SERVICE DETAIL — GYM COACHING ============ -->
+<section class="section" id="svc-gym">
+  <div class="service-detail">
+    <div class="service-media reveal">
+      <svg viewBox="0 0 100 100"><path d="M20 65 L20 35 M80 65 L80 35 M12 40 H28 M12 60 H28 M72 40 H88 M72 60 H88 M20 50 H80" stroke="#FF1E3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="service-copy reveal">
+      <span class="tag">Service 01</span>
+      <h3>Gym Coaching</h3>
+      <p>Custom programming built around your goals — strength, hypertrophy, or conditioning — with weekly check-ins and form review over video.</p>
+      <ul class="service-list">
+        <li>Personalized training plan, updated monthly</li>
+        <li>Form-check reviews via submitted clips</li>
+        <li>Nutrition direction — no gimmicks, just structure</li>
+        <li>Direct messaging for questions between sessions</li>
+      </ul>
+      <a href="#contact" class="btn btn-solid" style="display:inline-block; margin-top:24px;">Book a Coaching Slot</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: SERVICE DETAIL — BIKE RIDING ============ -->
+<section class="section section-alt" id="svc-bike">
+  <div class="service-detail reverse">
+    <div class="service-media reveal">
+      <svg viewBox="0 0 100 100"><circle cx="24" cy="72" r="15" stroke="#FF1E3C" stroke-width="3" fill="none"/><circle cx="76" cy="72" r="15" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M24 72 L43 33 H63 M43 33 L57 72 M57 72 H76" stroke="#FF1E3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="service-copy reveal">
+      <span class="tag">Service 02</span>
+      <h3>Bike Riding</h3>
+      <p>Long-distance rides documented start to finish — route planning, gear breakdowns, and the parts of a ride nobody films: the wrong turns, the flat tires, the 4 AM starts.</p>
+      <ul class="service-list">
+        <li>Full route vlogs with GPS overlays</li>
+        <li>Gear and bike setup reviews</li>
+        <li>Group ride collabs — open to other riders</li>
+        <li>Sponsored route content for gear brands</li>
+      </ul>
+      <a href="#contact" class="btn btn-solid" style="display:inline-block; margin-top:24px;">Plan a Ride Collab</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: SERVICE DETAIL — VLOGGING ============ -->
+<section class="section" id="svc-vlog">
+  <div class="service-detail">
+    <div class="service-media reveal">
+      <svg viewBox="0 0 100 100"><rect x="18" y="24" width="64" height="42" rx="3" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M36 76 H64 M50 66 V76" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="45" r="10" stroke="#FF1E3C" stroke-width="3" fill="none"/></svg>
+    </div>
+    <div class="service-copy reveal">
+      <span class="tag">Service 03</span>
+      <h3>Vlogging</h3>
+      <p>Behind-the-mask daily and weekly vlogs — training, travel, and the unfiltered process of building a brand from a mask and a camera.</p>
+      <ul class="service-list">
+        <li>Weekly vlog series across YouTube and TikTok</li>
+        <li>Day-in-the-life and "get ready with me" formats</li>
+        <li>Guest features and brand-day takeovers</li>
+        <li>Custom vlog series for other creators or brands</li>
+      </ul>
+      <a href="#contact" class="btn btn-solid" style="display:inline-block; margin-top:24px;">Request a Feature</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: SERVICE DETAIL — CONTENT CREATION ============ -->
+<section class="section section-alt" id="svc-content">
+  <div class="service-detail reverse">
+    <div class="service-media reveal">
+      <svg viewBox="0 0 100 100"><path d="M18 18 L82 18 L82 82 L18 82 Z" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M32 50 L44 38 M32 50 L44 62 M68 50 L56 38 M68 50 L56 62" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="service-copy reveal">
+      <span class="tag">Service 04</span>
+      <h3>Content Creation</h3>
+      <p>End-to-end content for brands who want a dark, intense visual identity — concept, shoot, and delivery, all under the mask.</p>
+      <ul class="service-list">
+        <li>Brand deal reels and campaign content</li>
+        <li>Concept development and storyboarding</li>
+        <li>On-brand photo sets for product drops</li>
+        <li>Usage rights and licensing handled per project</li>
+      </ul>
+      <a href="#contact" class="btn btn-solid" style="display:inline-block; margin-top:24px;">Pitch a Collab</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: SERVICE DETAIL — VIDEO EDITING ============ -->
+<section class="section" id="svc-edit">
+  <div class="service-detail">
+    <div class="service-media reveal">
+      <svg viewBox="0 0 100 100"><path d="M15 30 H85 M15 50 H85 M15 70 H85 M28 30 V70 M50 30 V70 M72 30 V70" stroke="#FF1E3C" stroke-width="3"/></svg>
+    </div>
+    <div class="service-copy reveal">
+      <span class="tag">Service 05</span>
+      <h3>Video Editing</h3>
+      <p>Fast-turnaround edits for reels, shorts, and long-form YouTube — pacing, sound design, and color grading that make raw footage hit harder.</p>
+      <ul class="service-list">
+        <li>Short-form edits (Reels / TikTok / Shorts)</li>
+        <li>Long-form YouTube edits with chapters and captions</li>
+        <li>Custom sound design and color grading</li>
+        <li>48-hour rush turnaround available</li>
+      </ul>
+      <a href="#contact" class="btn btn-solid" style="display:inline-block; margin-top:24px;">Send Me Footage</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: PORTFOLIO / GALLERY ============ -->
+<section class="section section-alt" id="portfolio">
+  <div class="section-head reveal">
+    <span class="tag">Portfolio</span>
+    <h2>Recent Drops</h2>
+    <p>A sample of edits, vlogs, and coaching content across every service.</p>
+  </div>
+  <div class="gallery-filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="gym">Gym</button>
+    <button class="filter-btn" data-filter="bike">Bike</button>
+    <button class="filter-btn" data-filter="vlog">Vlog</button>
+    <button class="filter-btn" data-filter="edit">Edits</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-card reveal" data-cat="gym">
+      <div class="gallery-inner">
+        <div class="gallery-thumb g1" data-tag="Gym">
+          <svg viewBox="0 0 100 100"><path d="M20 65 L20 35 M80 65 L80 35 M12 40 H28 M12 60 H28 M72 40 H88 M72 60 H88 M20 50 H80" stroke="#FF1E3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="gallery-body"><h4>8-Week Strength Block</h4><p>Client transformation recap and program breakdown.</p></div>
+      </div>
+    </div>
+    <div class="gallery-card reveal" data-cat="bike">
+      <div class="gallery-inner">
+        <div class="gallery-thumb g2" data-tag="Bike">
+          <svg viewBox="0 0 100 100"><circle cx="24" cy="72" r="15" stroke="#FF1E3C" stroke-width="3" fill="none"/><circle cx="76" cy="72" r="15" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M24 72 L43 33 H63 M43 33 L57 72 M57 72 H76" stroke="#FF1E3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="gallery-body"><h4>Northern Route Vlog</h4><p>3-day ride through the mountains, full gear breakdown.</p></div>
+      </div>
+    </div>
+    <div class="gallery-card reveal" data-cat="vlog">
+      <div class="gallery-inner">
+        <div class="gallery-thumb g3" data-tag="Vlog">
+          <svg viewBox="0 0 100 100"><rect x="18" y="24" width="64" height="42" rx="3" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M36 76 H64 M50 66 V76" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="gallery-body"><h4>A Week Behind the Mask</h4><p>Daily vlog series — training, edits, and everything between.</p></div>
+      </div>
+    </div>
+    <div class="gallery-card reveal" data-cat="edit">
+      <div class="gallery-inner">
+        <div class="gallery-thumb g4" data-tag="Edit">
+          <svg viewBox="0 0 100 100"><path d="M15 30 H85 M15 50 H85 M15 70 H85 M28 30 V70 M50 30 V70 M72 30 V70" stroke="#FF1E3C" stroke-width="3"/></svg>
+        </div>
+        <div class="gallery-body"><h4>Brand Reel — [Client Name]</h4><p>15-second campaign cut with custom sound design.</p></div>
+      </div>
+    </div>
+    <div class="gallery-card reveal" data-cat="gym">
+      <div class="gallery-inner">
+        <div class="gallery-thumb g2" data-tag="Gym">
+          <svg viewBox="0 0 100 100"><path d="M20 65 L20 35 M80 65 L80 35 M12 40 H28 M12 60 H28 M72 40 H88 M72 60 H88 M20 50 H80" stroke="#FF1E3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="gallery-body"><h4>Form Check Series</h4><p>Breaking down common lift mistakes, episode 4.</p></div>
+      </div>
+    </div>
+    <div class="gallery-card reveal" data-cat="vlog">
+      <div class="gallery-inner">
+        <div class="gallery-thumb g1" data-tag="Vlog">
+          <svg viewBox="0 0 100 100"><rect x="18" y="24" width="64" height="42" rx="3" stroke="#FF1E3C" stroke-width="3" fill="none"/><path d="M36 76 H64 M50 66 V76" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="gallery-body"><h4>Late Night Ride + Talk</h4><p>Unscripted ride vlog, recorded at 2 AM.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: STATS COUNTER ============ -->
+<section class="section" id="stats">
+  <div class="section-head reveal">
+    <span class="tag">The Numbers</span>
+    <h2>Built One Rep, One Ride, One Edit at a Time</h2>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-box reveal"><b data-count="500" data-suffix="+">0</b><span>Athletes Coached</span></div>
+    <div class="stat-box reveal"><b data-count="1200" data-suffix="+">0</b><span>KM Ridden on Camera</span></div>
+    <div class="stat-box reveal"><b data-count="300" data-suffix="+">0</b><span>Edits Delivered</span></div>
+    <div class="stat-box reveal"><b data-count="50" data-suffix="+">0</b><span>Brand Collabs</span></div>
+  </div>
+</section>
+
+<!-- ============ SECTION: TESTIMONIALS ============ -->
+<section class="section section-alt" id="testimonials">
+  <div class="section-head reveal">
+    <span class="tag">Word on the Street</span>
+    <h2>What People Say</h2>
+  </div>
+  <div class="testi-wrap reveal">
+    <div class="testi-slide active">
+      <p>"Best coaching I've had. The mask is intimidating, the programming is not — it's just smart."</p>
+      <cite>— [Client Name], Coaching Client</cite>
+    </div>
+    <div class="testi-slide">
+      <p>"The bike vlogs feel like a movie. Didn't expect a fitness page to make me want a road bike."</p>
+      <cite>— [Follower Name], YouTube</cite>
+    </div>
+    <div class="testi-slide">
+      <p>"Sent over raw footage, got back something that actually looked like a campaign. Fast too."</p>
+      <cite>— [Brand Name], Content Client</cite>
+    </div>
+    <div class="testi-dots">
+      <button class="active" aria-label="Testimonial 1"></button>
+      <button aria-label="Testimonial 2"></button>
+      <button aria-label="Testimonial 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: MERCH ============ -->
+<section class="section" id="merch">
+  <div class="section-head reveal">
+    <span class="tag">Merch</span>
+    <h2>Wear the Mask</h2>
+    <p>Limited drops — same red-and-black identity as the brand, built for training and everyday wear.</p>
+  </div>
+  <div class="merch-grid">
+    <div class="merch-card reveal">
+      <div class="merch-thumb">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#FF1E3C" stroke-width="3"/><path d="M32 40 L44 46 M44 40 L32 46 M56 40 L68 46 M68 40 L56 46" stroke="#FF1E3C" stroke-width="2.5" stroke-linecap="round"/><path d="M32 64 Q50 78 68 64" fill="none" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <h4>Scar Mask Hoodie</h4>
+      <span class="price">[Rs. 0,000]</span>
+    </div>
+    <div class="merch-card reveal">
+      <div class="merch-thumb">
+        <svg viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" fill="none" stroke="#FF1E3C" stroke-width="3"/><circle cx="50" cy="50" r="18" fill="none" stroke="#FF1E3C" stroke-width="2.5"/></svg>
+      </div>
+      <h4>Scar Logo Tee</h4>
+      <span class="price">[Rs. 0,000]</span>
+    </div>
+    <div class="merch-card reveal">
+      <div class="merch-thumb">
+        <svg viewBox="0 0 100 100"><path d="M50 12 L88 32 V68 L50 88 L12 68 V32 Z" fill="none" stroke="#FF1E3C" stroke-width="3"/></svg>
+      </div>
+      <h4>Training Cap</h4>
+      <span class="price">[Rs. 0,000]</span>
+    </div>
+    <div class="merch-card reveal">
+      <div class="merch-thumb">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#FF1E3C" stroke-width="3"/><circle cx="50" cy="50" r="14" fill="none" stroke="#FF1E3C" stroke-width="2.5"/></svg>
+      </div>
+      <h4>Enamel Pin Set</h4>
+      <span class="price">[Rs. 0,000]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: SOCIAL FEED ============ -->
+<section class="section section-alt" id="social">
+  <div class="section-head reveal">
+    <span class="tag">Follow the Mask</span>
+    <h2>Find Mr. Scar Everywhere</h2>
+    <p>All handles below are the same across platforms — one mask, one feed.</p>
+  </div>
+  <div class="social-grid">
+    <a class="social-card reveal" id="social-instagram" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF1E3C" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      <h4>Instagram</h4>
+      <p id="handle-instagram">@mr.scar</p>
+      <span>Reels, photo sets, brand collabs</span>
+    </a>
+    <a class="social-card reveal" id="social-youtube" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF1E3C" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9 L15 12 L10 15 Z" fill="#FF1E3C" stroke="none"/></svg>
+      <h4>YouTube</h4>
+      <p id="handle-youtube">@MrScarOfficial</p>
+      <span>Vlogs, coaching series, long-form edits</span>
+    </a>
+    <a class="social-card reveal" id="social-tiktok" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF1E3C" stroke-width="1.6"><path d="M14 3 v10.5 a3.5 3.5 0 1 1 -3.5 -3.5"/><path d="M14 3 c1 2.5 3 4 5 4.2" fill="none"/></svg>
+      <h4>TikTok</h4>
+      <p id="handle-tiktok">@mr.scar</p>
+      <span>Quick cuts, training clips, POV rides</span>
+    </a>
+    <a class="social-card reveal" id="social-snapchat" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF1E3C" stroke-width="1.6"><path d="M12 3c3 0 5 2.3 5 5.3 0 1.4-.1 2.6.4 3.4.5.8 1.6 1 2.1 1.3-.3.9-1.6 1.2-2.2 1.4.1.6.2 1.1-.2 1.5-.5.5-1.6.3-2.2.6-.6.3-1 1.4-2.9 1.4s-2.3-1.1-2.9-1.4c-.6-.3-1.7-.1-2.2-.6-.4-.4-.3-.9-.2-1.5-.6-.2-1.9-.5-2.2-1.4.5-.3 1.6-.5 2.1-1.3.5-.8.4-2 .4-3.4C7 5.3 9 3 12 3Z"/></svg>
+      <h4>Snapchat</h4>
+      <p id="handle-snapchat">mr.scar</p>
+      <span>Raw daily updates, unfiltered</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ SECTION: FAQ ============ -->
+<section class="section" id="faq">
+  <div class="section-head reveal">
+    <span class="tag">FAQ</span>
+    <h2>Questions People Actually Ask</h2>
+  </div>
+  <div class="faq-wrap reveal">
+    <div class="faq-item">
+      <button class="faq-q">How do I book gym coaching? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Fill out the booking form below with your goals and current experience level — I'll follow up within 48 hours with a plan and pricing.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you edit footage I already shot? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Yes — send over your raw footage through the contact form and I'll quote a turnaround based on length and complexity.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can brands book you for content or bike collabs? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Absolutely. Select "Brand Collab" in the booking form and include your campaign details — I'll get back with rates and availability.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Where do you post new content first? <span class="plus">+</span></button>
+      <div class="faq-a"><p>Instagram and TikTok get the fastest cuts; YouTube gets the full vlogs and coaching breakdowns.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION: BOOKING / CONTACT ============ -->
+<section class="section section-alt" id="contact">
+  <div class="section-head reveal">
+    <span class="tag">Get in Touch</span>
+    <h2>Book Coaching. Pitch a Collab. Say Hi.</h2>
+  </div>
+  <div class="contact-wrap reveal">
+    <form onsubmit="event.preventDefault(); this.querySelector('.btn-solid').textContent='Sent ✓';">
+      <div class="form-row">
+        <div><label for="f-name">Name</label><input id="f-name" type="text" placeholder="Your name" required></div>
+        <div><label for="f-email">Email</label><input id="f-email" type="email" placeholder="you@email.com" required></div>
+      </div>
+      <div class="form-row full">
+        <div>
+          <label for="f-subject">What's this about?</label>
+          <select id="f-subject">
+            <option>Gym Coaching Inquiry</option>
+            <option>Bike Ride Collab</option>
+            <option>Content / Brand Collab</option>
+            <option>Video Editing Request</option>
+            <option>Something Else</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div><label for="f-message">Message</label><textarea id="f-message" placeholder="Tell me what you need" required></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-solid">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ SECTION: NEWSLETTER ============ -->
+<section class="section">
+  <div class="newsletter reveal">
+    <span class="tag" style="font-family:var(--font-mono); color:var(--red-glow); font-size:.72rem; letter-spacing:4px; text-transform:uppercase;">Stay Looped In</span>
+    <h2 style="font-family:var(--font-display); font-size:clamp(1.8rem,4vw,2.6rem); text-transform:uppercase; margin-top:12px;">Get New Drops First</h2>
+    <p style="color:var(--gray); margin-top:14px;">New vlogs, coaching slots, and merch drops — straight to your inbox, no spam.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+      <label for="nl-email" class="visually-hidden" style="position:absolute; left:-9999px;">Email address</label>
+      <input id="nl-email" type="email" placeholder="you@email.com" required>
+      <button type="submit" class="btn btn-solid">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#0a0202" stroke="#C8021B" stroke-width="2"/>
+      <path d="M28 40 L42 46 M42 40 L28 46" stroke="#FF1E3C" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M58 40 L72 46 M72 40 L58 46" stroke="#FF1E3C" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M30 68 Q50 84 70 68" fill="none" stroke="#FF1E3C" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span style="font-family:var(--font-scream); color:var(--red-glow); font-size:1rem;">MR. SCAR</span>
+  </div>
+  <div class="foot-links" id="footer-social-links">
+    <a href="#" id="foot-instagram" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" id="foot-youtube" target="_blank" rel="noopener">YouTube</a>
+    <a href="#" id="foot-tiktok" target="_blank" rel="noopener">TikTok</a>
+    <a href="#" id="foot-snapchat" target="_blank" rel="noopener">Snapchat</a>
+  </div>
+  <p class="fine">© 2026 Mr. Scar. All rights reserved.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  /* ---------- wire up social links from SCAR_SOCIALS ---------- */
+  (function(){
+    const s = window.SCAR_SOCIALS;
+    const map = [
+      ['social-instagram','handle-instagram','foot-instagram','instagram'],
+      ['social-youtube','handle-youtube','foot-youtube','youtube'],
+      ['social-tiktok','handle-tiktok','foot-tiktok','tiktok'],
+      ['social-snapchat','handle-snapchat','foot-snapchat','snapchat']
+    ];
+    map.forEach(([cardId, handleId, footId, key])=>{
+      const data = s[key];
+      const card = document.getElementById(cardId);
+      const handle = document.getElementById(handleId);
+      const foot = document.getElementById(footId);
+      if(card) card.href = data.url;
+      if(handle) handle.textContent = data.handle;
+      if(foot) foot.href = data.url;
+    });
+  })();
+
+  /* ---------- scroll reveal ---------- */
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---------- gallery filter ---------- */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryCards = document.querySelectorAll('#galleryGrid .gallery-card');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      galleryCards.forEach(c=>{ c.style.display = (f==='all' || c.dataset.cat===f) ? '' : 'none'; });
+    });
+  });
+
+  /* ---------- tilt on gallery + service cards ---------- */
+  document.querySelectorAll('.gallery-inner').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5;
+      const y = (e.clientY - r.top)/r.height - .5;
+      card.style.transform = `rotateY(${x*12}deg) rotateX(${-y*12}deg)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'rotateY(0) rotateX(0)'; });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other=>{
+        if(other !== item){ other.classList.remove('open'); other.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      if(isOpen){ item.classList.remove('open'); a.style.maxHeight = null; }
+      else{ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  /* ---------- testimonial slider ---------- */
+  const slides = document.querySelectorAll('.testi-slide');
+  const dots = document.querySelectorAll('.testi-dots button');
+  let testiIndex = 0;
+  function showSlide(i){
+    slides.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    dots.forEach((d,idx)=>d.classList.toggle('active', idx===i));
+    testiIndex = i;
+  }
+  dots.forEach((d,i)=>d.addEventListener('click', ()=>showSlide(i)));
+  setInterval(()=>showSlide((testiIndex+1)%slides.length), 5000);
+
+  /* ---------- animated stat counters ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const el = en.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const dur = 1400;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now-start)/dur, 1);
+          el.textContent = Math.floor(p*target) + (p===1 ? suffix : '');
+          if(p<1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, {threshold:.5});
+  counters.forEach(c=>counterIO.observe(c));
+
+  /* ---------- THREE.JS HERO: neon red pulsing wireframe head ---------- */
+  (function(){
+    const canvas = document.getElementById('canvas3d');
+    const wrap = document.getElementById('canvas-wrap');
+    if(!window.THREE) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, wrap.clientWidth/wrap.clientHeight, 0.1, 100);
+    camera.position.z = 6.5;
+
+    const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+
+    const geo = new THREE.IcosahedronGeometry(2.2, 3);
+    const basePositions = geo.attributes.position.array.slice();
+
+    const mat = new THREE.MeshBasicMaterial({color:0xC8021B, wireframe:true, transparent:true, opacity:.55});
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    const mat2 = new THREE.MeshBasicMaterial({color:0xFF1E3C, wireframe:true, transparent:true, opacity:.22});
+    const mesh2 = new THREE.Mesh(geo.clone(), mat2);
+    mesh2.scale.set(1.35,1.35,1.35);
+    scene.add(mesh2);
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', e=>{
+      mouseX = (e.clientX/window.innerWidth - .5);
+      mouseY = (e.clientY/window.innerHeight - .5);
+    });
+
+    const clock = new THREE.Clock();
+    function animate(){
+      const t = clock.getElapsedTime();
+      const pos = geo.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const ix = i*3;
+        const bx = basePositions[ix], by = basePositions[ix+1], bz = basePositions[ix+2];
+        const n = Math.sin(bx*1.8 + t*1.2) * Math.cos(by*1.8 + t*1.0) * 0.2;
+        const len = Math.sqrt(bx*bx+by*by+bz*bz) || 1;
+        pos.setXYZ(i, bx + (bx/len)*n, by + (by/len)*n, bz + (bz/len)*n);
+      }
+      pos.needsUpdate = true;
+
+      mesh.rotation.y = t*0.16 + mouseX*0.5;
+      mesh.rotation.x = t*0.08 + mouseY*0.35;
+      mesh2.rotation.y = -t*0.11;
+      mesh2.rotation.x = t*0.06;
+
+      const pulse = 0.5 + Math.sin(t*1.5)*0.15;
+      mat.opacity = pulse;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', ()=>{
+      camera.aspect = wrap.clientWidth/wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+  })();
+</script>
+</body>
+</html>
